@@ -5,7 +5,7 @@
 $peak=5;
 
 
-//top
+
 
 for($i=1;$i<=$peak;$i++){
 
@@ -22,13 +22,13 @@ for($i=1;$i<=$peak;$i++){
 }
 
 
-//bottom
+
 $peak2=4;
 
 for($i=$peak2;$i>=1;$i--){
 
     for($j=$peak2-$i;$j>=1;$j--){
-        echo "&nbsp;&nbsp;&nbsp;";
+        echo "&nbsp;&nbsp;";
     }
 
     for($k=1;$k<=$i;$k++){

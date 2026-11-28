@@ -1,8 +1,14 @@
 <?php 
-
+session_start();
 require 'wordobe.php';
 
- ?>
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
+
 
 
 <!DOCTYPE html>
@@ -25,26 +31,13 @@ require 'wordobe.php';
             
         Hello This is Home Page 
 
-
+        <a href="login.php">Logout</a>
 
         </form>
        
         
        
     </div>
-
-  
-   
-
-     
-
-
-
-
-
-        
-
-
    
 </body>
 </html>

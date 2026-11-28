@@ -10,8 +10,8 @@ if(isset($_POST['sub'])){
     $phone=$_POST['phone'];
     $email=$_POST['email'];
     //hashing
-    $hashpwd=password_hash($_POST['pwd'],PASSWORD_DEFAULT);
-    
+    // $hashpwd=password_hash($_POST['pwd'],PASSWORD_DEFAULT);
+    $pwd=$_POST['pwd'];
     $giturl=$_POST['giturl'];
     $role=$_POST['role'];
     $hobby=$_POST['hobbies'];
@@ -24,7 +24,7 @@ if(isset($_POST['hobbies'])){
 }
 
 $stmt=$conn->prepare("INSERT INTO forums(firstname,lastname,dob,gender,phone,email,passwords,github,roles,hobbies) VALUES (?,?,?,?,?,?,?,?,?,?)");
-$stmt->bind_param("ssssssssss",$fsname,$laname,$dobs,$radio,$phone,$email,$hashpwd,$giturl,$role,$hobby);
+$stmt->bind_param("ssssssssss",$fsname,$laname,$dobs,$radio,$phone,$email,$pwd,$giturl,$role,$hobby);
 
 
 if($stmt->execute()) {
@@ -69,7 +69,7 @@ if($stmt->execute()) {
             <input type="radio" id="male-btn" name="radio" value="Male"> Female
             <input type="radio" id="female-btn" name="radio" value="Female"><br><br>
             <label for="phone" >Phone Number: </label>
-            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}"  maxlength="10" inputmode="tel" required><br><br>
+            <input type="number" id="phone" name="phone" pattern="[0-9]{10}"  maxlength="10" required><br><br>
             <label for="email" >Email: </label>
             <input type="email" id="email" name="email" required><br><br>
             <label for="email" >Set Password: </label>
@@ -97,9 +97,9 @@ if($stmt->execute()) {
             <input type="checkbox" id="reading" name="hobbies[]" value="Read"><br><br>
 
             <input type="submit" id="sub-btn" value="Submit" name="sub">
-            <input type="reset" id="rt-btn" value="Reset">
+            <input type="reset" id="rt-btn" value="Reset"><br>
 
-            <div id="plots" style="width:100%;max-width:500px;"></div>
+                    Alredy Login ? <a href="login.php">Login</a>
 
 
 

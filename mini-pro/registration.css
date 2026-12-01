@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #F4EFE6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.form-box {
+    background-color: #FFFFFF;
+    padding: 25px 30px;
+    border-radius: 10px;
+    border: 1px solid #cccccc;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #383434;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.row > label {
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #383434;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #383434;
+}
+
+.pwd-wrap {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.pwd-wrap input {
+    padding-right: 35px;
+}
+
+#eyeicon {
+    position: absolute;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.inline-options {
+    display: flex;
+    gap: 15px;
+    padding-top: 4px;
+    font-size: 14px;
+}
+
+.inline-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#sub-btn,
+#rt-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#sub-btn {
+    background-color: #383434;
+    color: white;
+    border: none;
+}
+
+#rt-btn {
+    background-color: #eeeeee;
+    color: #383434;
+    border: 1px solid #bbbbbb;
+}
+
+.bottom-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.bottom-text a {
+    color: #383434;
+    font-weight: bold;
+}

@@ -1,0 +1,92 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #F4EFE6;
+    padding: 30px 20px;
+}
+
+.box {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #cccccc;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #383434;
+}
+
+.top-btns, .actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #FFFFFF;
+}
+
+.btn-create {
+     background-color: #383434; 
+    }
+
+.btn-logout {
+     background-color: #777777; 
+    }
+
+.btn-edit   {
+     background-color: #2e5aac; 
+     margin-top: 10px;
+     margin-bottom: 1px;
+    }
+
+.btn-delete {
+     background-color: #c9302c; 
+     margin-top: 10px;
+    }
+    
+
+.btn:hover { opacity: 0.85; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #F4EFE6;
+    color: #383434;
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}

@@ -1,0 +1,43 @@
+body {
+    padding: 30px 0;
+}
+
+.box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.user-card {
+    background: #f1e9e9;
+    border: 1px solid #1d0808;
+    border-radius: 6px;
+    padding: 12px;
+    width:25%;
+}
+
+button {
+    background: #333;
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 60px;
+    height: 40px;
+}
+
+.profile-img {
+    display: block;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #333;
+}

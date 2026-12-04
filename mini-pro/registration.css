@@ -94,7 +94,16 @@ select:focus {
     display: flex;
     gap: 15px;
     padding-top: 4px;
-    font-size: 14px;
+    font-size: 16px;
+    justify-content: space-between;
+}
+
+.gender {
+    display: flex;
+    gap: 25px;
+    padding-top: 4px;
+    font-size: 16px;
+    
 }
 
 .inline-options label {

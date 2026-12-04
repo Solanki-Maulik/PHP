@@ -14,11 +14,11 @@ if (isset($_GET['id'])) {
     
     $sql = "DELETE FROM forums WHERE id = $id";
     
-    if ($conn->query($sql) === TRUE) {
+    if (mysqli_query($conn, $sql) === TRUE) {
         header("Location: dashboard.php"); 
         exit();
     } else {
-        echo $conn->error;
+        echo mysqli_error($conn);
     }
 }
 ?>

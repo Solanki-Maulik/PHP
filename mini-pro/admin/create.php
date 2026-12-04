@@ -1,85 +1,116 @@
-<?php 
-session_start(); 
-require '../db.php'; 
+<?php
+session_start();
+require '../db.php';
 
-if (!isset($_SESSION['knowns']) || $_SESSION['knowns'] != 'super') { 
-    header("Location: ../login.php"); 
-    exit(); 
-} 
+if (!isset($_SESSION['knowns']) || $_SESSION['knowns'] != 'super') {
+    header("Location: ../login.php");
+    exit();
+}
 
-$error_msg = ''; 
+$error_msg = '';
+$has_error = false; 
 
-if (isset($_POST['sub'])) { 
-    $fname = trim($_POST['fname']); 
-    $lname = trim($_POST['lname']); 
-    $dob = $_POST['dob']; 
-    $gender = $_POST['radio'] ?? ''; 
-    $phone = $_POST['phone']; 
-    $email = trim($_POST['email']); 
-    $raw_pwd = $_POST['pwd']; 
-    $giturl = $_POST['giturl'] ?? ''; 
-    $role = $_POST['role']; 
-    $hobby = isset($_POST['hobbies']) ? implode(", ", $_POST['hobbies']) : "None"; 
-    $imagePath = ''; 
+if (isset($_POST['sub'])) {
+    $fname   = trim($_POST['fname'] ?? '');
+    $lname   = trim($_POST['lname'] ?? '');
+    $dob     = trim($_POST['dob'] ?? '');
+    $gender  = $_POST['radio'] ?? '';
+    $phone   = trim($_POST['phone'] ?? '');
+    $email   = trim($_POST['email'] ?? '');
+    $raw_pwd = trim($_POST['pwd'] ?? ''); 
+    $giturl  = trim($_POST['giturl'] ?? '');
+    $role    = trim($_POST['role'] ?? '');
+    if (isset($_POST['hobbies'])) {
+    $hobby = implode(", ", $_POST['hobbies']);
+    } else {
+    $hobby = "None";
+    }
+    $imagePath = '';
 
     
-    if (empty($fname)) { 
-        $error_fname = "Firstname is required."; 
-    } elseif (empty($lname)) { 
-        $error_lname = "Lastname is required."; 
-    } elseif (empty($dob)) { 
-        $error_dob = "Date of Birth is required."; 
-    } elseif (empty($gender)) { 
-        $error_gender = "Gender is required."; 
-    } elseif (empty($phone)) { 
-        $error_phone = "Phone number is required."; 
-    } elseif (empty($email)) { 
-        $error_email = "Email is required."; 
-    } elseif (empty($raw_pwd)) { 
-        $error_pwd = "Password is required."; 
-    } elseif (empty($role)) { 
-        $error_role = "Role is required."; 
+    if (empty($fname)) {
+        $error_fname = "Firstname is required.";
+        $has_error = true;
+    }
+    if (empty($lname)) {
+        $error_lname = "Lastname is required.";
+        $has_error = true;
+    }
+    if (empty($dob)) {
+        $error_dob = "Date of Birth is required.";
+        $has_error = true;
+    }
+    if (empty($gender)) {
+        $error_gender = "Gender is required.";
+        $has_error = true;
+    }
+    if (empty($phone)) {
+        $error_phone = "Phone number is required.";
+        $has_error = true;
+    }
+    if (empty($email)) {
+        $error_email = "Email is required.";
+        $has_error = true;
+    }
+    if (empty($raw_pwd)) {
+        $error_pwd = "Password is required.";
+        $has_error = true;
+    }
+    if (empty($role)) {
+        $error_role = "Role is required.";
+        $has_error = true;
+    }
+
+    if(empty($_FILES['profile_img']['name'])) {
+        $error_msg = "Profile image is required.";
+        $has_error = true;
     }
 
     
-    if (empty($error_msg)) {
-        if (!empty($_FILES["profile_img"]["name"])) { 
-            $targetdir = "../uploads/"; 
-            $filename = basename($_FILES["profile_img"]["name"]); 
-            $targetfile = $targetdir . $filename; 
-            $temporaryfile = $_FILES["profile_img"]["tmp_name"]; 
-            $imageFileType = strtolower(pathinfo($targetfile, PATHINFO_EXTENSION)); 
+    if (!$has_error) {
+        if (!empty($_FILES["profile_img"]["name"])) {
+            $targetdir = "../uploads/";
+            $filename = basename($_FILES["profile_img"]["name"]);
+            $targetfile = $targetdir . $filename;
+            $temporaryfile = $_FILES["profile_img"]["tmp_name"];
+            $imageFileType = strtolower(pathinfo($targetfile, PATHINFO_EXTENSION));
 
-            if ($_FILES["profile_img"]["size"] > 2097152) { 
-                $error_msg = "Sorry, your file is too large (Max 2MB)."; 
-            } elseif ($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg") { 
-                $error_msg = "Sorry, only JPG, JPEG & PNG files are allowed."; 
+            if ($_FILES["profile_img"]["size"] > 2097152) {
+                $error_msg = "Sorry, your file is too large (Max 2MB).";
+                $has_error = true;
+            } elseif ($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg") {
+                $error_msg = "Sorry, only JPG, JPEG & PNG files are allowed.";
+                $has_error = true;
             } else {
-                if (move_uploaded_file($temporaryfile, $targetfile)) { 
-                    $imagePath = "uploads/" . $filename; 
-                } else { 
-                    $error_msg = "Sorry, there was an error uploading your file."; 
+                if (move_uploaded_file($temporaryfile, $targetfile)) {
+                    $imagePath = "uploads/" . $filename;
+                } else {
+                    $error_msg = "Sorry, there was an error uploading your file.";
+                    $has_error = true;
                 }
             }
         } else {
             $error_msg = "Profile image is required.";
+            $has_error = true;
         }
     }
 
-    
-    if (empty($error_msg)) { 
-        $pwd = password_hash($raw_pwd, PASSWORD_DEFAULT); 
-        $stmt = $conn->prepare("INSERT INTO forums (firstname, lastname, dob, gender, phone, email, passwords, github, roles, hobbies, profile_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"); 
-        $stmt->bind_param("sssssssssss", $fname, $lname, $dob, $gender, $phone, $email, $pwd, $giturl, $role, $hobby, $imagePath); 
+   
+    if (!$has_error) {
+        $pwd = password_hash($raw_pwd, PASSWORD_DEFAULT);
+        $result = mysqli_query($conn, "INSERT INTO forums (firstname, lastname, dob, gender, phone, email, passwords, github, roles, hobbies, profile_image) VALUES ('$fname', '$lname', '$dob', '$gender', '$phone', '$email', '$pwd', '$giturl', '$role', '$hobby', '$imagePath')");
         
-        if ($stmt->execute()) { 
-            header("Location: dashboard.php"); 
-            exit(); 
-        } else { 
-            $error_msg = $stmt->error; 
-        } 
-    } 
-} 
+        if ($result) {
+            header("Location: dashboard.php");
+            exit();
+        } else {
+            $error_msg = mysqli_error($conn);
+        }
+    }
+}
+
+
+
 ?>
 
 
@@ -97,59 +128,82 @@ if (isset($_POST['sub'])) {
         <div class="form-box">
             <h2>Create User</h2>
 
-            <?php if (!empty($error_msg)): ?>
-                <p class="error"><?= htmlspecialchars($error_msg) ?></p>
-            <?php endif; ?>
-
+            
             <form action="" method="POST" enctype="multipart/form-data">
                 <div class="row">
                     <label for="fname">First Name:</label>
-                    <input type="text" id="fname" name="fname" required>
+                    <input type="text" id="fname" name="fname" pattern=".*\S+.*" required>
                 </div>
-                <?php if (!empty($error_msg)): ?>
-                <p class="error"><?= htmlspecialchars($error_msg) ?></p>
+                <?php if (!empty($error_fname)): ?>
+                <p class="error"><?= htmlspecialchars($error_fname) ?></p>
             <?php endif; ?>
 
                 <div class="row">
                     <label for="lname">Last Name:</label>
-                    <input type="text" id="lname" name="lname" required>
+                    <input type="text" id="lname" name="lname"  pattern=".*\S+.*" required>
                 </div>
+
+                <?php if (!empty($error_lname)): ?>
+                <p class="error"><?= htmlspecialchars($error_lname) ?></p>
+                <?php endif; ?>
 
                 <div class="row">
                     <label for="dob">Date of Birth:</label>
-                    <input type="date" id="dob" name="dob" required>
+                    <input type="date" id="dob" name="dob" pattern=".*\S+.*" required>
                 </div>
+
+                <?php if (!empty($error_dob)): ?>
+                <p class="error"><?= htmlspecialchars($error_dob) ?></p>
+            <?php endif; ?>
 
                 <div class="row">
                     <label>Gender:</label>
-                    <div class="inline-options">
+                    <div class="gender">
                         <label><input type="radio" name="radio" value="Male"> Male</label>
                         <label><input type="radio" name="radio" value="Female"> Female</label>
                     </div>
                 </div>
 
+                <?php if (!empty($error_gender)): ?>
+                <p class="error"><?= htmlspecialchars($error_gender) ?></p>
+            <?php endif; ?>
+
                 <div class="row">
                     <label for="phone">Phone Number:</label>
-                    <input type="tel" id="phone" name="phone" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
+                    <input type="tel" id="phone" name="phone" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '');" pattern=".*\S+.*" required>
                 </div>
+
+                <?php if (!empty($error_phone)): ?>
+                <p class="error"><?= htmlspecialchars($error_phone) ?></p>
+            <?php endif; ?>
 
                 <div class="row">
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" pattern=".*\S+.*" required>
                 </div>
+
+                <?php if (!empty($error_email)): ?>
+                <p class="error"><?= htmlspecialchars($error_email) ?></p>
+            <?php endif; ?>
 
                 <div class="row">
                     <label for="pwd">Set Password:</label>
                     <div class="pwd-wrap">
-                        <input type="password" id="pwd" name="pwd" minlength="8" required>
+                        <input type="password" id="pwd" name="pwd" minlength="8" pattern=".*\S+.*" required>
                         <i class="fa-solid fa-eye-slash" id="eyeicon" style="cursor: pointer;"></i>
                     </div>
                 </div>
 
+                <?php if (!empty($error_pwd)): ?>
+                <p class="error"><?= htmlspecialchars($error_pwd) ?></p>
+            <?php endif; ?>
+
                 <div class="row">
-                    <label for="giturl">GitHub URL:</label>
-                    <input type="url" id="giturl" name="giturl">
+                    <label for="giturl">GitHub URL(Optional):</label>
+                    <input type="url" id="giturl" name="giturl" pattern=".*\S+.*" >
                 </div>
+
+                
 
                 <div class="row">
                     <label for="role">Role:</label>
@@ -160,6 +214,10 @@ if (isset($_POST['sub'])) {
                         <option value=".NET Developer">.NET Developer</option>
                     </select>
                 </div>
+
+                <?php if (!empty($error_role)): ?>
+                <p class="error"><?= htmlspecialchars($error_role) ?></p>
+            <?php endif; ?>
 
                 <div class="row">
                     <label>Hobbies:</label>
@@ -174,6 +232,10 @@ if (isset($_POST['sub'])) {
                     <label for="profile_img">Profile Image:</label>
                     <input type="file" id="profile_img" name="profile_img" accept="image/*" required>
                 </div>
+
+                <?php if (!empty($error_msg)): ?>
+                <p class="error"><?= htmlspecialchars($error_msg) ?></p>
+            <?php endif; ?>
 
                 <div class="btn-row">
                     <input type="submit" id="sub-btn" value="Create" name="sub">

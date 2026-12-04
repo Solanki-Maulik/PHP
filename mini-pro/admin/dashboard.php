@@ -8,7 +8,7 @@ if (!isset($_SESSION['knowns']) || $_SESSION['knowns'] != 'super') {
 } 
 
 $sql = "SELECT id, firstname, lastname, email, roles, profile_image FROM forums WHERE knowns IS NULL OR knowns != 'super'"; 
-$result = $conn->query($sql); 
+$result = mysqli_query($conn, $sql); 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -40,7 +40,7 @@ $result = $conn->query($sql);
                 </tr>
             </thead>
             <tbody>
-                <?php while($row = $result->fetch_assoc()): ?>
+                <?php while($row = mysqli_fetch_assoc($result)): ?>
                 <tr>
                     <td><?= $row["id"] ?></td>
                     <td>

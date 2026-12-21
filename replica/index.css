@@ -1,0 +1,177 @@
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  
+}
+
+
+
+img, iframe, table {
+  max-width: 100%;
+  
+}
+
+
+.navbar-nav{
+    font-size:22px;
+    font-family: 'Brush Script MT', cursive;
+}
+
+
+.nav-links.active{
+    font-size:30px;
+}
+
+#menu-tabs .nav-link.active{
+  background-color:#ffbe33;
+  color:black;
+}
+
+
+#menu-tabs .nav-link{
+  
+  color:black;
+}
+
+
+.menu-card {
+background-color: #222831;
+border-radius: 20px;
+width: 100%;
+overflow: hidden;
+}
+
+.menu-img-box {
+background-color: #f1f2f3;
+height: 215px;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 0 0 45px 45px;
+padding: 25px;
+border-bottom-left-radius: 45px 45px;
+}
+
+.menu-img-box img {
+max-width: 100%;
+max-height: 150px;
+object-fit: contain;
+
+}
+
+.menu-card:hover .menu-img-box img {
+transform: scale(1.1);
+}
+
+.view-full-menu {
+width: 150px;
+}
+
+.offer-box {
+background-color: #222831;
+}
+
+.offer-box .img-box {
+width: 130px;
+height: 130px;
+flex-shrink: 0;
+border-radius: 50%;
+border: 5px solid #ffbe33;
+overflow: hidden;
+}
+
+.offer-box:hover .img-box img {
+transform: scale(1.1);
+}
+
+.offer-title,
+.offer-discount {
+font-family: 'Dancing Script', cursive;
+}
+
+.img-box img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: 80% center;
+}
+
+.about-section {
+background-color: #222831;
+}
+
+.about-section .img-box img {
+width: 80%;
+}
+
+.about-title {
+font-family: 'Dancing Script', cursive;
+font-size: 35px;
+font-weight: 700;
+}
+
+.about-btn {
+background-color: #ffbe33;
+border-color: #ffbe33;
+font-size: 16px;
+}
+
+.about-btn:hover {
+background-color: #e69c00;
+border-color: #e69c00;
+}
+
+.tester-heading {
+font-family: 'Brush Script MT', cursive;
+font-size: 35px;
+}
+
+.tester-card {
+background-color: #222831;
+color: #ffffff;
+border-radius: 6px;
+padding: 25px;
+margin-bottom: 22px;
+}
+
+.tester-avatar {
+position: relative;
+width: 105px;
+height: 105px;
+border: 5px solid #ffbe33;
+border-radius: 50%;
+margin-left: 15px;
+}
+
+
+
+.tester-avatar img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 50%;
+}
+
+.tester-controls {
+display: flex;
+justify-content: center;
+gap: 12px;
+margin-top: 30px;
+}
+
+.tester-controls .btn-nav {
+width: 45px;
+height: 45px;
+background-color: #ffbe33;
+color: #ffffff;
+border: none;
+border-radius: 50%;
+font-size: 18px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.tester-controls .btn-nav:hover {
+background-color: #e69c00;
+}

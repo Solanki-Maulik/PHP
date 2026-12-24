@@ -1,0 +1,782 @@
+
+
+:root {
+    --pp-navy: #252B5F;
+    --pp-navy-deep: #191D42;
+    --pp-navy-dark: #0E1129;
+    --pp-red: #B21818;
+    --pp-red-bright: #D62828;
+    --pp-red-soft: #FF6B6B;
+    --pp-surface: #F4F5F9;
+    --pp-border: #DFE3EE;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+    direction: ltr !important;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+}
+
+body {
+    top: 0 !important;
+    direction: ltr !important;
+    background: var(--pp-surface);
+    color: #1A1F3D;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+}
+
+/* Mobile: hard-lock horizontal overflow on EVERY browser so fixed loader/header never shift right */
+@media (max-width: 991.98px) {
+
+    html,
+    body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Prevent AOS fade-left/fade-right from pushing viewport width offscreen on phones */
+    [data-aos="fade-left"],
+    [data-aos="fade-right"] {
+        transform: translate3d(0, 24px, 0) !important;
+    }
+
+    [data-aos="fade-left"].aos-animate,
+    [data-aos="fade-right"].aos-animate {
+        transform: translate3d(0, 0, 0) !important;
+    }
+}
+
+main,
+section,
+footer {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Hide Google Translate top banner bar cleanly */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.skiptranslate {
+    display: none !important;
+}
+
+#goog-gt-tt,
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-nav,
+.pp-btn-red,
+.pp-lang-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.pp-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--pp-red);
+    color: #fff;
+}
+
+/* Reusable logo-theme helpers */
+.pp-navy {
+    background: var(--pp-navy);
+}
+
+.pp-navy-deep {
+    background: var(--pp-navy-deep);
+}
+
+.pp-navy-deep::placeholder {
+    color: #9AA1BD;
+}
+
+.form-control.pp-navy-deep:focus {
+    background: var(--pp-navy-deep);
+    color: #fff;
+    border-color: var(--pp-red-bright);
+    box-shadow: none;
+}
+
+.pp-border-red {
+    border-color: var(--pp-red) !important;
+}
+
+.pp-text-red {
+    color: var(--pp-red-soft);
+}
+
+.pp-text-navy {
+    color: var(--pp-navy);
+}
+
+.pp-btn-red {
+    background: var(--pp-red);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 12px 24px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pp-btn-red:hover {
+    background: var(--pp-red-bright);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Preloader: dead-center on all screens, clockwise circle fill */
+.pp-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100vh;
+    max-width: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.pp-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pp-loader-ring {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pp-loader-ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.pp-loader-stroke {
+    fill: none;
+    stroke: var(--pp-red);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 515.22;
+    stroke-dashoffset: 515.22;
+    transform: rotate(-90deg);
+    transform-origin: 90px 90px;
+    animation: ppCircleFill 1.25s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+.pp-loader-logo {
+    width: 118px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes ppCircleFill {
+    from {
+        stroke-dashoffset: 515.22;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Compact Sticky Header → Smooth Floating Bubble Pill on Scroll */
+.pp-sticky-header {
+    z-index: 1030;
+    position: sticky;
+    top: 0;
+    padding: 0;
+    overflow: visible;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-header-shell {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    transition:
+        max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease;
+}
+
+.pp-sticky-header.is-floating {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 0;
+}
+
+.pp-sticky-header.is-floating .pp-topbar {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-color: transparent;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Navbar Get a Quote Hover Sheen + Diagonal Arrow Shift */
+.pp-quote-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.pp-quote-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+}
+
+.pp-quote-btn:hover::before {
+    left: 145%;
+}
+
+.pp-quote-btn .cta-arrow {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-quote-btn:hover .cta-arrow {
+    transform: translate(3px, -3px);
+}
+
+.pp-sticky-header.is-floating .pp-header-shell {
+    max-width: 1220px;
+    border-radius: 999px;
+    background: rgba(25, 29, 66, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+}
+
+.pp-topbar {
+    max-height: 54px;
+    opacity: 1;
+    border-bottom: 1px solid #2E356E;
+    transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.pp-topbar-link {
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    color: #fff;
+    transition: color 0.2s ease;
+}
+
+.pp-topbar-icon {
+    color: var(--pp-red-soft);
+    font-size: 16px;
+    line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+    .pp-topbar-link {
+        font-size: 14.5px;
+    }
+}
+
+.pp-topbar-sep {
+    color: #6B75A6;
+    font-size: 13px;
+}
+
+.pp-lang-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+    background: transparent;
+    color: #D0D7F2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    min-width: 38px;
+    min-height: 30px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pp-lang-btn:hover,
+.pp-lang-btn.active {
+    color: #fff;
+    background: var(--pp-red);
+    border-color: var(--pp-red);
+}
+
+@media (max-width: 991.98px) {
+    .pp-lang-btn {
+        font-size: 14px;
+        padding: 6px 13px;
+        min-width: 44px;
+        min-height: 36px;
+    }
+}
+
+.pp-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 5px 9px;
+}
+
+.pp-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(214, 40, 40, 0.35);
+}
+
+.pp-collapse {
+    background: transparent;
+}
+
+.brand-logo {
+    height: 36px;
+    width: auto;
+}
+
+@media (min-width: 992px) {
+    .brand-logo {
+        height: 42px;
+    }
+
+    .pp-main-nav {
+        min-height: 54px;
+    }
+
+    .chamfer-left {
+        clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+        transition: border-radius 0.38s ease, padding 0.38s ease;
+    }
+
+    .chamfer-right {
+        clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+        transition: border-radius 0.38s ease, padding 0.38s ease, background-color 0.2s ease;
+    }
+
+    .pp-sticky-header.is-floating .chamfer-left,
+    .pp-sticky-header.is-floating .chamfer-right {
+        clip-path: none;
+    }
+
+    .pp-sticky-header.is-floating .chamfer-left {
+        border-radius: 999px 0 0 999px;
+        padding-left: 26px !important;
+    }
+
+    .pp-sticky-header.is-floating .chamfer-right {
+        border-radius: 0 999px 999px 0;
+        padding-right: 26px !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+
+    /* Solid fixed header stays cleanly below browser URL bar during fast momentum scroll */
+    .pp-sticky-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 1050;
+        padding: 0;
+        transition: none;
+    }
+
+    body {
+        padding-top: 112px;
+    }
+
+    .pp-sticky-header.is-floating {
+        padding: 8px 10px 0;
+    }
+
+    .pp-sticky-header.is-floating .pp-header-shell {
+        border-radius: 14px;
+        background: #191D42;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .pp-collapse {
+        background: var(--pp-navy-deep);
+        max-height: calc(100dvh - 110px);
+        overflow-y: auto;
+    }
+
+    /* Larger, comfortable tap targets for mobile navigation menu */
+    .navbar .navbar-nav .pp-link {
+        font-size: 16.5px;
+        padding: 13px 4px;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .navbar .navbar-nav .nav-item:last-child .pp-link {
+        border-bottom: none;
+    }
+
+    .pp-quote-btn {
+        font-size: 15px;
+        padding: 14px 20px;
+    }
+}
+
+/* Shared nav & footer links */
+.pp-link {
+    position: relative;
+    color: #E3E7F5;
+}
+
+.pp-link:hover {
+    color: var(--pp-red-soft);
+}
+
+.navbar .pp-link {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+}
+
+.navbar .pp-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--pp-red-bright);
+    transition: width 0.2s;
+}
+
+.navbar .pp-link:hover::after,
+.navbar .pp-link.active::after {
+    width: 100%;
+}
+
+/* Footer Social Icons & Watermark */
+.pp-heading {
+    display: inline-block;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--pp-red-bright);
+}
+
+.pp-social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pp-social-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.pp-social-btn:hover {
+    background: var(--pp-red);
+    border-color: var(--pp-red);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.pp-watermark {
+    width: 760px;
+    max-width: 90%;
+    opacity: 0.09;
+    filter: grayscale(1) contrast(1.4) invert(1);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Floating Bottom-Right Dock (Navigation Back-to-Top + WhatsApp) */
+.pp-fab-dock {
+    position: fixed;
+    right: 20px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 1020;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (max-width: 767.98px) {
+    .pp-fab-dock {
+        right: 16px;
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+    }
+
+    .pp-fab {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+.pp-fab {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    transition: transform 0.22s ease, opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.pp-fab:hover {
+    transform: translateY(-3px) scale(1.06);
+    color: #ffffff;
+}
+
+.pp-fab-icon {
+    width: 22px;
+    height: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.pp-fab-top {
+    background: var(--pp-navy-dark);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.pp-fab-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pp-scroll-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 2.5;
+}
+
+.ring-fill {
+    fill: none;
+    stroke: var(--pp-red-bright);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 131.95;
+    stroke-dashoffset: 131.95;
+}
+
+.pp-fab-wa {
+    background: #25D366;
+}
+
+.pp-fab-wa::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.5);
+    animation: ppWaPulse 2.2s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ppWaPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+/* Cursor-Following Ambient Glow Shape (pointer devices only) */
+.pp-cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(178, 24, 24, 0.12) 0%, rgba(37, 43, 95, 0.08) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 999;
+    transform: translate3d(-500px, -500px, 0);
+    transition: transform 0.18s ease-out;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .pp-cursor-glow {
+        display: none;
+    }
+}
+
+/* Shared Glossy Sheen + Lift Photo Effect (used across all pages) */
+.pp-img-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.pp-img-shine img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.pp-img-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.28) 50%,
+            transparent 100%);
+    transform: skewX(-20deg);
+    transition: left 0.75s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.pp-img-shine:hover::after {
+    left: 145%;
+}
+
+.pp-img-shine:hover img {
+    transform: scale(1.06);
+    filter: contrast(1.05);
+}
+
+/* Clean Industrial Label Pill (replaces developer-style // text) */
+.pp-label-pill {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(178, 24, 24, 0.1);
+    color: var(--pp-red);
+}
+
+.pp-label-pill-dark {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Shared section defaults */
+.pp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pp-red);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.pp-eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+}
+
+.page-section {
+    padding: 76px 0;
+    border-bottom: 1px solid var(--pp-border);
+    background: #fff;
+}
+
+.page-section:nth-of-type(even) {
+    background: var(--pp-surface);
+}
+
+/* Shared inner-page hero banner (used by about, product, quality, manufacturing, brochure, contact) */
+.pp-page-hero {
+    position: relative;
+    background:
+        radial-gradient(circle at 82% 24%, rgba(178, 24, 24, 0.22), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(135deg, #000000 0%, #0a0f1c 58%, #191D42 100%);
+    background-size: auto, 44px 44px, 44px 44px, auto;
+    border-bottom: 3px solid var(--pp-red);
+}
+
+.pp-page-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.pp-page-sub {
+    color: #c2c8de;
+    max-width: 600px;
+}

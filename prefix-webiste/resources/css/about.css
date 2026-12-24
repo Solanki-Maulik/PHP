@@ -1,0 +1,35 @@
+
+.br-card {
+    background: #ffffff;
+    border: 1px solid var(--pp-border);
+    border-top: 3px solid var(--pp-navy);
+    border-radius: 8px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.br-card:hover {
+    transform: translateY(-3px);
+    border-top-color: var(--pp-red);
+    box-shadow: 0 12px 26px rgba(10, 15, 28, 0.08);
+}
+
+.ct-card {
+    background: #ffffff;
+    border: 1px solid var(--pp-border);
+    border-top: 3px solid var(--pp-navy);
+    border-radius: 8px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ct-card:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--pp-red);
+    box-shadow: 0 14px 28px rgba(10, 15, 28, 0.08);
+}
+
+.br-cta-dark {
+    background: linear-gradient(135deg, #0a0f1c 0%, #191D42 100%);
+    border-left: 4px solid var(--pp-red);
+    border-radius: 8px;
+    box-shadow: 0 16px 34px rgba(10, 15, 28, 0.16);
+}

@@ -1,0 +1,106 @@
+
+.ct-card {
+    background: #ffffff;
+    border: 1px solid var(--pp-border);
+    border-top: 3px solid var(--pp-navy);
+    border-radius: 8px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ct-card:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--pp-red);
+    box-shadow: 0 14px 28px rgba(10, 15, 28, 0.08);
+}
+
+.ct-card-accent {
+    background: var(--pp-navy);
+    color: #ffffff;
+    border: none;
+    border-top: 3px solid var(--pp-red);
+    border-radius: 8px;
+}
+
+.ct-form-shell {
+    background: #ffffff;
+    border: 1px solid var(--pp-border);
+    border-top: 4px solid var(--pp-red);
+    border-radius: 8px;
+    box-shadow: 0 20px 44px rgba(10, 15, 28, 0.08);
+}
+
+.ct-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pp-navy);
+    margin-bottom: 6px;
+}
+
+.ct-input {
+    border: 1px solid #d1d7e5;
+    border-radius: 4px;
+    font-size: 14px;
+    padding: 11px 14px;
+    color: #1a1f3d;
+}
+
+.ct-input:focus {
+    border-color: var(--pp-navy);
+    box-shadow: 0 0 0 0.2rem rgba(37, 43, 95, 0.14);
+}
+
+.ct-feedback {
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.ct-feedback.is-success {
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+}
+
+.ct-feedback.is-error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+/* Google Map Embed Card */
+.ct-map-card {
+    background: #ffffff;
+    border: 1px solid var(--pp-border);
+    border-top: 4px solid var(--pp-navy);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(10, 15, 28, 0.08);
+}
+
+.ct-map-card iframe {
+    display: block;
+    width: 100%;
+    height: 390px;
+    border: 0;
+}
+
+.ct-map-tab {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--pp-border);
+    background: #f4f5f9;
+    color: var(--pp-navy);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-map-tab.active,
+.ct-map-tab:hover {
+    background: var(--pp-red);
+    border-color: var(--pp-red);
+    color: #ffffff;
+}
